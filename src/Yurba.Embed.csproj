@@ -23,6 +23,9 @@
   <ItemGroup>
     <None Include="$(YurbaEmbedDist)yurba-embed.dll" Condition="Exists('$(YurbaEmbedDist)yurba-embed.dll')"
           Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
+    <!-- the engine's start state for the native DLL, for a faster first start -->
+    <None Include="$(YurbaEmbedDist)yurba-embed.snapshot.bin" Condition="Exists('$(YurbaEmbedDist)yurba-embed.snapshot.bin')"
+          Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
     <!-- the DLL CRT the native DLL is built against, next to it -->
     <None Include="$(YurbaEmbedDist)vcruntime140*.dll;$(YurbaEmbedDist)msvcp140*.dll"
           Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />

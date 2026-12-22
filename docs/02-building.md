@@ -31,8 +31,8 @@ dotnet pack -c Release -o <folder>
 ```
 
 The package `Yurba.Embed` holds `lib/netstandard2.1/Yurba.Embed.dll` and, when they were found,
-`runtimes/win-x64/native/yurba-embed.dll` with the CRT DLLs, so a .NET program that references the package gets the
-native DLLs copied next to it. The version is `<Version>` in `src/Yurba.Embed.csproj`. Warnings are errors.
+`runtimes/win-x64/native/yurba-embed.dll` with `yurba-embed.snapshot.bin` and the CRT DLLs, so a .NET program that references the package gets the
+native files copied next to it. The version is `<Version>` in `src/Yurba.Embed.csproj`. Warnings are errors.
 
 ## Using it from another project
 
@@ -42,12 +42,12 @@ Reference the package:
 <PackageReference Include="Yurba.Embed" Version="0.1.0" />
 ```
 
-Or reference the project and copy `yurba-embed.dll` and the CRT DLLs next to the program, as
+Or reference the project and copy `yurba-embed.dll`, `yurba-embed.snapshot.bin` (a faster first start) and the CRT DLLs next to the program, as
 `tests/Yurba.Embed.Tests.csproj` does:
 
 ```xml
 <ProjectReference Include="path\to\YurbaEmbed.NET\src\Yurba.Embed.csproj" />
-<None Include="$(YurbaEmbedDist)yurba-embed.dll;$(YurbaEmbedDist)vcruntime140*.dll;$(YurbaEmbedDist)msvcp140*.dll"
+<None Include="$(YurbaEmbedDist)yurba-embed.dll;$(YurbaEmbedDist)yurba-embed.snapshot.bin;$(YurbaEmbedDist)vcruntime140*.dll;$(YurbaEmbedDist)msvcp140*.dll"
       CopyToOutputDirectory="PreserveNewest" Visible="false" />
 ```
 

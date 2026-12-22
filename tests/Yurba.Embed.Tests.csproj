@@ -12,6 +12,8 @@
   <ItemGroup>
     <ProjectReference Include="..\src\Yurba.Embed.csproj" />
     <None Include="$(YurbaEmbedDist)yurba-embed.dll" Link="yurba-embed.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(YurbaEmbedDist)yurba-embed.snapshot.bin" Link="yurba-embed.snapshot.bin" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('$(YurbaEmbedDist)yurba-embed.snapshot.bin')" />
     <None Include="$(YurbaEmbedDist)vcruntime140*.dll;$(YurbaEmbedDist)msvcp140*.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 </Project>
