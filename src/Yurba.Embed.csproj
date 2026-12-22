@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The C# API of YurbaEmbed. netstandard2.1 and C# 9, so the same assembly works in .NET and in Unity 2021.3+.
+       dotnet pack also puts yurba-embed.dll from the YurbaEmbed build next to it (runtimes/win-x64/native). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Yurba.Embed</RootNamespace>
+    <AssemblyName>Yurba.Embed</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>Yurba.Embed</PackageId>
+    <Version>0.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Yurba</Copyright>
+    <Description>Web pages (HTML, CSS, JavaScript) inside games and programs: a page rendered into a texture or memory, with events and C# functions for the page. Windows x64.</Description>
+    <PackageTags>html;ui;webview;embed;game</PackageTags>
+
+    <!-- the folder with the native yurba-embed.dll -->
+    <YurbaEmbedDist Condition="'$(YurbaEmbedDist)' == ''">$(MSBuildThisFileDirectory)..\..\YurbaEmbed\dist\x64-release\</YurbaEmbedDist>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(YurbaEmbedDist)yurba-embed.dll" Condition="Exists('$(YurbaEmbedDist)yurba-embed.dll')"
+          Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
+    <!-- the DLL CRT the native DLL is built against, next to it -->
+    <None Include="$(YurbaEmbedDist)vcruntime140*.dll;$(YurbaEmbedDist)msvcp140*.dll"
+          Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
+  </ItemGroup>
+</Project>
